@@ -50,7 +50,7 @@ a{color:#0B2D4A}a:hover{color:#0E5E5A}
       </div>
     </div>
 
-    <form style="flex: 1 1 520px; background: #FFFFFF; border: 1px solid #DAD6C8; border-radius: 18px; padding: 40px; display: flex; flex-direction: column; gap: 20px">
+    <form id="contact-form" style="flex: 1 1 520px; background: #FFFFFF; border: 1px solid #DAD6C8; border-radius: 18px; padding: 40px; display: flex; flex-direction: column; gap: 20px">
       <div style="display: flex; flex-wrap: wrap; gap: 20px">
         <label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600">Full name<input type="text" name="name" style="font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid #A9B6BF; border-radius: 10px; min-height: 48px; box-sizing: border-box"></label>
         <label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600">Title<input type="text" name="title" style="font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid #A9B6BF; border-radius: 10px; min-height: 48px; box-sizing: border-box"></label>
@@ -65,11 +65,15 @@ a{color:#0B2D4A}a:hover{color:#0E5E5A}
           <option>Workforce strategy</option>
           <option>Organizational alignment</option>
           <option>Administrative performance</option>
+          <option>Technology and data</option>
+          <option>Policy management</option>
+          <option>Litigation and compliance</option>
           <option>Not sure yet</option>
         </select>
       </label>
       <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600">Tell us a little more<textarea name="message" rows="5" style="font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid #A9B6BF; border-radius: 10px; resize: vertical"></textarea></label>
-      <button type="button" style="align-self: flex-start; background: #C9A45C; color: #0F3D32; border: 0; border-radius: 999px; padding: 15px 28px; font: 600 16px Inter, Arial, sans-serif; cursor: pointer; min-height: 48px">Send message</button>
+      <button type="submit" style="align-self: flex-start; background: #C9A45C; color: #0F3D32; border: 0; border-radius: 999px; padding: 15px 28px; font: 600 16px Inter, Arial, sans-serif; cursor: pointer; min-height: 48px">Send message</button>
+      <p style="margin: -8px 0 0; font-size: 13px; color: #465E70">Opens your email app with your message ready to send to stan@goolsbyadvisory.com.</p>
     </form>
   </section>
 
@@ -85,5 +89,21 @@ a{color:#0B2D4A}a:hover{color:#0E5E5A}
     </div>
   </footer>
 </div>
+<script>
+(function () {
+  var form = document.getElementById('contact-form');
+  if (!form) return;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = function (n) { var el = form.elements[n]; return el ? el.value.trim() : ''; };
+    var who = v('name') || 'Website visitor';
+    var subject = 'Website inquiry from ' + who + (v('agency') ? ', ' + v('agency') : '');
+    var lines = ['Name: ' + v('name'), 'Title: ' + v('title'), 'Agency or organization: ' + v('agency'),
+                 'Email: ' + v('email'), 'Phone: ' + v('phone'), 'Topic: ' + v('topic'), '', v('message')];
+    window.location.href = 'mailto:stan@goolsbyadvisory.com?subject=' + encodeURIComponent(subject) +
+                           '&body=' + encodeURIComponent(lines.join('\n'));
+  });
+})();
+</script>
 </body>
 </html>
